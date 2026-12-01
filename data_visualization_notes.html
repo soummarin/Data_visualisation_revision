@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Visualization — Ultimate Exam Booster (Ch. 1 à 9 + Quiz)</title>
+    <style>
+        :root {
+            --bg: #f3f6fb;
+            --surface: #ffffff;
+            --surface-2: #edf2f8;
+            --text: #0f172a;
+            --muted: #475569;
+            --primary: #1d4ed8;
+            --primary-soft: rgba(29, 78, 216, 0.1);
+            --accent: #0f766e;
+            --accent-soft: rgba(15, 118, 110, 0.12);
+            --dj-bg: #fef9c3;
+            --dj-border: #ca8a04;
+            --ok: #15803d;
+            --ok-soft: rgba(21, 128, 61, 0.12);
+            --err: #b91c1c;
+            --err-soft: rgba(185, 28, 28, 0.12);
+            --border: #dbe3ee;
+            --code-bg: #0b1221;
+            --code-text: #e2e8f0;
+            --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg: #070d19;
+            --surface: #111827;
+            --surface-2: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --primary: #60a5fa;
+            --primary-soft: rgba(96, 165, 250, 0.14);
+            --accent: #2dd4bf;
+            --accent-soft: rgba(45, 212, 191, 0.14);
+            --dj-bg: rgba(234, 179, 8, 0.12);
+            --dj-border: #eab308;
+            --ok: #4ade80;
+            --ok-soft: rgba(74, 222, 128, 0.14);
+            --err: #f87171;
+            --err-soft: rgba(248, 113, 113, 0.14);
+            --border: #263349;
+            --code-bg: #04070f;
+            --code-text: #e2e8f0;
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: color-mix(in srgb, var(--surface) 90%, transparent);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.85rem 1.5rem;
+        }
+
+        .topbar-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+        }
+
+        .title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 0.35rem 0.65rem;
+            border-radius: 8px;
+            letter-spacing: 0.03em;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        input[type="search"] {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.45rem 0.85rem;
+            border-radius: 9px;
+            font-size: 0.88rem;
+            min-width: 240px;
+        }
+
+        button {
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            padding: 0.45rem 0.85rem;
+            border-radius: 9px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        button.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        main {
+            max-width: 1220px;
+            margin: 1.75rem auto 4rem;
+            padding: 0 1.5rem;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.4rem 1.6rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .hero h1 {
+            font-size: 1.6rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .panel h2 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .panel h3 {
+            font-size: 1.06rem;
+            color: var(--accent);
+            margin: 1.25rem 0 0.45rem;
+        }
+
+        p {
+            margin-bottom: 0.6rem;
+        }
+
+        ul,
+        ol {
+            margin: 0.35rem 0 0.85rem 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.3rem;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            background: var(--surface-2);
+            color: var(--accent);
+            padding: 0.12rem 0.38rem;
+            border-radius: 6px;
+            font-size: 0.87em;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 0.95rem 1.1rem;
+            border-radius: 11px;
+            overflow-x: auto;
+            font-size: 0.84rem;
+            line-height: 1.55;
+            margin: 0.55rem 0 0.95rem;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .dj {
+            background: var(--dj-bg);
+            border-left: 4px solid var(--dj-border);
+            border-radius: 8px;
+            padding: 0.6rem 0.9rem;
+            margin: 0.55rem 0 0.85rem;
+            font-size: 0.92rem;
+        }
+
+        .tip {
+            background: var(--accent-soft);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 0.7rem 1rem;
+            margin: 0.75rem 0;
+            font-size: 0.93rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1rem;
+            margin: 0.75rem 0;
+        }
+
+        .card {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.15rem;
+        }
+
+        .card h4 {
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            font-size: 0.98rem;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 0.75rem 0 1rem;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.92rem;
+        }
+
+        th,
+        td {
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.8rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--surface-2);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        figure {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 0.9rem 0;
+            text-align: center;
+        }
+
+        figure svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        figcaption {
+            font-size: 0.84rem;
+            color: var(--muted);
+            margin-top: 0.55rem;
+        }
+
+        .quiz-box {
+            display: none;
+        }
+
+        .quiz-box.show {
+            display: block;
+        }
+
+        .quiz-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .score-pill {
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 700;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+        }
+
+        .q-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .q-title {
+            font-weight: 700;
+            margin-bottom: 0.65rem;
+        }
+
+        .opt-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin-bottom: 0.45rem;
+            background: var(--surface);
+        }
+
+        .opt-btn.correct {
+            background: var(--ok-soft);
+            border-color: var(--ok);
+            color: var(--ok);
+        }
+
+        .opt-btn.wrong {
+            background: var(--err-soft);
+            border-color: var(--err);
+            color: var(--err);
+        }
+
+        .feedback {
+            margin-top: 0.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="topbar-inner">
+            <div class="title-wrap">
+                <span class="badge">EXAM BOOSTER · COMPLET</span>
+                <strong>Data Visualization — Cours Complet (Ch. 1–9), Darja, Codes &amp; Quiz</strong>
+            </div>
+            <div class="controls">
+                <input type="search" id="searchInput"
+                    placeholder="Rechercher (ex. bokeh, treemap, q1, jitter, folium)..." />
+                <button id="modeQuizBtn" type="button">🧠 Mode Quiz (10 Q)</button>
+                <button id="themeBtn" type="button">🌙 Sombre</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <div class="hero">
+            <h1>📊 Data Visualization — Complete Exam Notes (ESI SBA)</h1>
+            <p>Basé sur le cours complet du Pr. Nabil Keskes (8 chapitres, 270 slides + 5 TP). Outils : Python
+                (<code>matplotlib</code>, <code>seaborn</code>, <code>pandas</code>, <code>pywaffle</code>,
+                <code>wordcloud</code>, <code>folium</code>, <code>geopandas</code>, <code>ipyleaflet</code>,
+                <code>rasterio</code>, <code>networkx</code>, <code>pyvis</code>, <code>plotly</code>,
+                <code>bokeh</code>).</p>
+            <div class="dj" style="margin-top:0.75rem;margin-bottom:0;">
+                🇩🇿 <strong>Roadmap :</strong> Why visualize → Basic plots → Specialized plots → Advanced plots → Code
+                practice → Maps → Networks/Treemaps → Interactive dashboards → TP solutions → Cheat sheet. Pour chaque
+                graphique retiens : <i>Définition → Types → Interprétation → Code</i>. Matkhafich, kolchi rah mra3em hna
+                !
+            </div>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+            <button class="active" data-filter="all">Tout afficher</button>
+            <button data-filter="c1">Ch. 1 Intro</button>
+            <button data-filter="c2">Ch. 2 Basic</button>
+            <button data-filter="c3">Ch. 3 Specialized</button>
+            <button data-filter="c4">Ch. 4 Advanced</button>
+            <button data-filter="c5">Ch. 5 Practice</button>
+            <button data-filter="c6">Ch. 6 Maps</button>
+            <button data-filter="c7">Ch. 7 Networks &amp; Treemap</button>
+            <button data-filter="c8">Ch. 8 Bokeh</button>
+            <button data-filter="tp">Ch. 9 TP</button>
+            <button data-filter="cheat">★ Cheat Sheet</button>
+        </div>
+
+        <!-- QUIZ SECTION -->
+        <section class="panel quiz-box" id="quizSection">
+            <div class="quiz-header">
+                <h2>🎯 Quiz Complet d'Entraînement (10 Questions d'Examen)</h2>
+                <span class="score-pill" id="scorePill">Score : 0 / 10</span>
+            </div>
+            <p style="margin-bottom: 1rem;">Teste tes réflexes sur tous les pièges classiques du module.</p>
+
+            <div class="q-card" data-answer="1">
+                <div class="q-title">1. Dans Seaborn, quel est l'effet de <code>x_jitter=.05</code> sur un nuage de
+                    points de régression ?</div>
+                <button class="opt-btn" data-idx="0">A. Il modifie la pente de la droite de régression pour lisser les
+                    points.</button>
+                <button class="opt-btn" data-idx="1">B. Il ajoute du bruit aux points discrets pour la lisibilité, sans
+                    changer la droite ajustée.</button>
+                <button class="opt-btn" data-idx="2">C. Il remplace la régression linéaire par une régression
+                    logistique.</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="q-card" data-answer="2">
+                <div class="q-title">2. Quand utiliser un <code>Waffle Chart</code> (10×10) plutôt qu'un
+                    <code>Pie Chart</code> ?</div>
+                <button class="opt-btn" data-idx="0">A. Quand on veut suivre une série temporelle continue sans
+                    filtre.</button>
+                <button class="opt-btn" data-idx="1">B. Quand on compare deux variables continues avec
+                    corrélation.</button>
+                <button class="opt-btn" data-idx="2">C. Pour représenter une part du tout (1 case = 1%) avec plus de 5
+                    catégories.</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="q-card" data-answer="0">
+                <div class="q-title">3. Dans <code>px.treemap</code> avec <code>path=[...]</code>, que faut-il éviter ?
+                </div>
+                <button class="opt-btn" data-idx="0">A. Fournir en même temps <code>id</code> et <code>parent</code>
+                    lorsque <code>path</code> est utilisé.</button>
+                <button class="opt-btn" data-idx="1">B. Utiliser une racine unique comme
+                    <code>px.Constant("all")</code>.</button>
+                <button class="opt-btn" data-idx="2">C. Afficher des données hiérarchiques.</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="q-card" data-answer="1">
+                <div class="q-title">4. Comment tracer un histogramme dans Bokeh ?</div>
+                <button class="opt-btn" data-idx="0">A. Appeler directement <code>p.hist(data, bins=50)</code>.</button>
+                <button class="opt-btn" data-idx="1">B. Calculer d'abord <code>np.histogram(...)</code> puis tracer les
+                    barres avec <code>p.quad(...)</code>.</button>
+                <button class="opt-btn" data-idx="2">C. Utiliser uniquement <code>p.circle(...)</code> avec
+                    <code>alpha=0.1</code>.</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="q-card" data-answer="2">
+                <div class="q-title">5. Quelle est la principale différence entre un <code>Bar Chart</code> et un
+                    <code>Histogram</code> ?</div>
+                <button class="opt-btn" data-idx="0">A. L'histogramme compare des catégories et peut être
+                    réordonné.</button>
+                <button class="opt-btn" data-idx="1">B. Le bar chart n'a jamais d'espace entre les barres.</button>
+                <button class="opt-btn" data-idx="2">C. L'histogramme affiche la distribution d'une variable numérique
+                    (sans espace, ordre fixe), alors que le bar chart compare des catégories.</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="q-card" data-answer="1">
+                <div class="q-title">6. Dans un Pie Chart sur un total de 440 points, combien vaut une matière ayant un
+                    angle central de <code>108°</code> ?</div>
+                <button class="opt-btn" data-idx="0">A. 108 points</button>
+                <button class="opt-btn" data-idx="1">B. 132 points (<code>108 / 360 × 440</code>)</button>
+                <button class="opt-btn" data-idx="2">C. 99 points</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="q-card" data-answer="0">
+                <div class="q-title">7. Dans un Box Plot, que signifie une boîte (IQR) très courte ?</div>
+                <button class="opt-btn" data-idx="0">A. Un fort accord / une faible dispersion des 50% centraux des
+                    données.</button>
+                <button class="opt-btn" data-idx="1">B. Une grande variance entre les valeurs.</button>
+                <button class="opt-btn" data-idx="2">C. L'absence totale de médiane.</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="q-card" data-answer="2">
+                <div class="q-title">8. Pourquoi ne faut-il pas tracer <code>salary</code> et <code>phd</code> sur le
+                    même boxplot ou line plot pandas ?</div>
+                <button class="opt-btn" data-idx="0">A. Pandas interdit deux colonnes numériques ensemble.</button>
+                <button class="opt-btn" data-idx="1">B. <code>salary</code> est une variable catégorielle.</button>
+                <button class="opt-btn" data-idx="2">C. Leurs échelles/unités sont très différentes (~100 000 vs ~10),
+                    ce qui écrase visuellement la plus petite variable.</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="q-card" data-answer="1">
+                <div class="q-title">9. Quelle bibliothèque géospatiale est adaptée aux données <strong>raster</strong>
+                    (imagerie satellite, DEM) ?</div>
+                <button class="opt-btn" data-idx="0">A. Geopandas</button>
+                <button class="opt-btn" data-idx="1">B. Rasterio</button>
+                <button class="opt-btn" data-idx="2">C. PyWaffle</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="q-card" data-answer="0">
+                <div class="q-title">10. Dans la visualisation de graphes (NetworkX), qu'est-ce qui augmente le plus les
+                    erreurs de compréhension humaine ?</div>
+                <button class="opt-btn" data-idx="0">A. Les croisements d'arêtes (<em>edge crossings</em>) et les
+                    courbures (<em>line bends</em>).</button>
+                <button class="opt-btn" data-idx="1">B. Le fait que le graphe soit planaire.</button>
+                <button class="opt-btn" data-idx="2">C. L'utilisation de <code>nx.shortest_path</code>.</button>
+                <div class="feedback"></div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 1 -->
+        <section class="panel searchable" data-group="c1">
+            <h2>1. Introduction à la Data Visualization</h2>
+            <p><strong>Data visualization</strong> = processus d'interprétation des données et de leur présentation sous
+                forme graphique ou picturale pour rendre de grands volumes de données simples, clairs et
+                compréhensibles.</p>
+            <div class="dj">🇩🇿 (Ya3ni : l'data kbira w mkhlta, kandirou lha rssoum w alwan bach l'3ine tfhemha b sor3a
+                — 7it l'3qel kaychouf taswira w yfhem a7san mn jdwal dyal arqam.)</div>
+
+            <h3>Pourquoi est-ce crucial (Contexte Big Data) ?</h3>
+            <div class="dj">🇩🇿 (F 3asr Big Data l'information kayna bzaf, bla visualisation s3ib ntl3ou l'ma3louma
+                l'mohima w nakhdou 9arar s7i7.)</div>
+            <ul>
+                <li>À l'ère du <strong>Big Data</strong>, les données croissent rapidement chaque jour ; la
+                    visualisation permet d'extraire l'information cruciale et de prendre des décisions data-driven.</li>
+                <li>L'humain comprend mieux les images que les lignes/colonnes → plus facile de trouver des
+                    <strong>corrélations</strong> et de poser les bonnes questions.</li>
+                <li>Rôle vital en <strong>network theory</strong> (prévention criminelle, gestion des maladies, réseaux
+                    sociaux &amp; biologiques, optimisation réseau, link analysis), <strong>IoT</strong> et
+                    <strong>complexity theory</strong>.</li>
+            </ul>
+
+            <div class="card">
+                <h4>Les 5 bénéfices pour la prise de décision</h4>
+                <ul>
+                    <li><strong>Faster Responses :</strong> réagir vite aux besoins clients pour les fidéliser.</li>
+                    <li><strong>Simplicity :</strong> vue d'ensemble claire des paramètres au lieu de la surcharge de
+                        données brutes.</li>
+                    <li><strong>Easier Pattern Detection :</strong> repérer tôt les tendances/patterns pour préparer les
+                        stratégies à l'avance.</li>
+                    <li><strong>Team Involvement :</strong> traiter données historiques et temps réel partagées entre
+                        départements pour booster la collaboration.</li>
+                    <li><strong>Unify Interpretation :</strong> produire des graphiques menant à la même interprétation
+                        chez tous les décideurs.</li>
+                </ul>
+            </div>
+
+            <h3>Types généraux de visualisations</h3>
+            <div class="dj">🇩🇿 (Hadou les familles : <i>Table</i> = jdwal, <i>Chart</i> = rsm b 2 axes, <i>Graph</i> =
+                nou9at/khotout/mon7aniyat, <i>Geospatial</i> = kharita, <i>Infographic</i> = taswira + kteba,
+                <i>Dashboard</i> = lwa7a fiha bzaf graphiques.)</div>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Type</th>
+                        <th>Signification</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Chart</strong></td>
+                        <td>Information tabulaire/graphique affichée le long de deux axes (graph, diagramme ou carte)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Table</strong></td>
+                        <td>Ensemble de chiffres organisés en lignes et colonnes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Graph</strong></td>
+                        <td>Diagramme de points, lignes, segments, courbes ou aires comparant des variables entre elles
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Geospatial</strong></td>
+                        <td>Données sous forme de carte utilisant formes et couleurs pour montrer des relations
+                            géographiques</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Infographic</strong></td>
+                        <td>Combinaison de visuels et de texte (souvent charts ou diagrammes) représentant des données
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dashboard</strong></td>
+                        <td>Collection de visualisations et données affichées au même endroit pour analyser et présenter
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>Aperçu des outils (Tools Overview)</h3>
+            <div class="dj">🇩🇿 (Yellowfin w Grafana dashboards jahzin ; Google Charts web service b JavaScript ; fl
+                examen 7fed dawr kol wa7ed.)</div>
+            <ul>
+                <li><strong>Yellowfin :</strong> crée des visualisations pour dashboards, data stories et présentations
+                    afin que chacun voie tendances, outliers et patterns.</li>
+                <li><strong>Google Charts :</strong> service web interactif gratuit ; données + options JavaScript
+                    intégrées dans une page web → renvoie les graphiques (Scatter, Line, Bar/Column, Area, Pie).</li>
+                <li><strong>Grafana :</strong> dashboards composés de <em>panels</em> transformant les données brutes
+                    d'une source en graphes et charts.</li>
+            </ul>
+            <pre><code>google.charts.load('current', {packages: ['corechart']});
+google.charts.setOnLoadCallback(drawChart);
+const data = google.visualization.arrayToDataTable([['Price','Size'], [50,7], [60,8]]);
+new google.visualization.LineChart(el).draw(data, {title: 'House Prices vs. Size'});</code></pre>
+        </section>
+
+        <!-- CHAPTER 2 -->
+        <section class="panel searchable" data-group="c2">
+            <h2>2. Basic Visualization Plots</h2>
+
+            <h3>Bar Chart (Diagramme en barres)</h3>
+            <div class="dj">🇩🇿 (Bar chart = a3mida. Kol catégorie 3ndha 3amod, tol/irtifa3 dyalou = la valeur.
+                Kanst3mlouh bach <strong>n9arnou</strong> bin les catégories.)</div>
+            <p>Données catégorisées représentées par des barres rectangulaires de longueur/hauteur proportionnelle à la
+                valeur. Sert à <strong>comparer deux ou plusieurs catégories discrètes</strong>.</p>
+            <ul>
+                <li><strong>Column / Vertical :</strong> catégories sur X, hauteur = valeur ; idéal pour l'évolution
+                    dans le temps (<code>plt.bar(x, y)</code>).</li>
+                <li><strong>Horizontal :</strong> X et Y inversés (<code>plt.barh(x, y)</code>) ; idéal pour labels
+                    longs et écrans étroits (mobile).</li>
+                <li><strong>Grouped :</strong> 2+ barres colorées par catégorie pour comparer des sous-groupes (décalage
+                    <code>±width</code>).</li>
+            </ul>
+            <pre><code>x = np.arange(5)
+plt.bar(x - 0.2, y1, 0.2, color='cyan', label='Round 1')
+plt.bar(x,       y2, 0.2, color='orange', label='Round 2')
+plt.bar(x + 0.2, y3, 0.2, color='green', label='Round 3')
+plt.xticks(x, ['Team A','Team B','Team C','Team D','Team E'])
+plt.xlabel("Teams"); plt.ylabel("Scores"); plt.legend(); plt.show()</code></pre>
+            <p><strong>Interpréter (5 étapes) :</strong> ① nombre de catégories ② nombre de groupes ③ fréquence max
+                &amp; min ④ caractéristiques distinctes (égalités, moitié d'un autre, clusters) ⑤ répondre aux
+                questions.<br>
+                <em>Exemple du cours :</em> fréquentation d'un cinéma → 7 jours, pas de groupes ; Samedi max (115),
+                Mardi min (25) ; week-end (Ven–Dim) élevé, milieu de semaine (Lun–Jeu) bas.
+            </p>
+
+            <h3>Histogramme</h3>
+            <div class="dj">🇩🇿 (Histogram l'<strong>variables numériques</strong> : n9assmou l'arqam l <i>bins</i>
+                (intervalles) f X w n7sbou l'fréquence f Y. Ma kaynch fragh bin les barres w ma nbdlouch tartibhom.)
+            </div>
+            <p>Représentation graphique de données <strong>numériques</strong> distribuées : intervalles (<em>bins</em>)
+                en X, fréquence en Y. <code>plt.hist(data, edgecolor="black", bins=10)</code></p>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Critère</th>
+                        <th>Bar Chart</th>
+                        <th>Histogram</th>
+                    </tr>
+                    <tr>
+                        <td>Usage</td>
+                        <td>Comparer différentes catégories</td>
+                        <td>Afficher la distribution d'une variable</td>
+                    </tr>
+                    <tr>
+                        <td>Type de variable</td>
+                        <td>Catégorielle</td>
+                        <td>Numérique</td>
+                    </tr>
+                    <tr>
+                        <td>Espace entre barres</td>
+                        <td>Peut avoir de l'espace</td>
+                        <td>Aucun espace</td>
+                    </tr>
+                    <tr>
+                        <td>Réordonner les barres</td>
+                        <td>Oui (possible)</td>
+                        <td>Non (impossible)</td>
+                    </tr>
+                </table>
+            </div>
+            <p><strong>Interpréter (3 étapes) :</strong> ① identifier variable indépendante &amp; dépendante ② lister la
+                fréquence de chaque bin ③ interpréter forme, fréquence et extrêmes/outliers.<br>
+                <em>Exemple du cours :</em> pointures de 100 élèves à Jefferson High → symétrique centrée autour de 9 ;
+                tailles 6–7 (3) + 7–8 (10) = <strong>13 élèves</strong> avec pointure &lt; 8.
+            </p>
+
+            <h3>Area Chart &amp; Stacked Graphs</h3>
+            <div class="dj">🇩🇿 (Area chart = line chart mlawen tahtou : tghayyor f l'wa9t + tawzi3 3la sous-groupes.
+                Stacked = kol groupe fo9 lakhor bach nchoufou l'total.)</div>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Area Chart</h4>
+                    <ul>
+                        <li><strong>Overlapping :</strong> aires superposées transparentes
+                            (<code>df.plot(kind='area', stacked=False)</code>).</li>
+                        <li><strong>Percentage-based :</strong> normalisé sur 100 %
+                            (<code>df.div(df.sum(axis=1), axis=0)</code>).</li>
+                        <li><strong>Interpréter (3 étapes) :</strong> ① contribution de chaque variable ② outliers &amp;
+                            ruptures brusques ③ tendance générale et cycles/saisonnalité (ex. pics d'août et février).
+                        </li>
+                        <li><strong>Pièges du cours :</strong> erreur de saisie en Région 3 (<code>945,000</code> au
+                            lieu de <code>445,000</code>) et saut brusque des coûts à Facility 2 début 2015.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Stacked Graphs</h4>
+                    <ul>
+                        <li><strong>Stacked Bar :</strong> <code>df.plot(kind='bar', stacked=True)</code> — compare
+                            individus et totaux cumulés.</li>
+                        <li><strong>Stacked Histogram :</strong>
+                            <code>plt.hist(x, n_bins, density=1, histtype='bar', stacked=True)</code>.</li>
+                        <li><strong>Stacked Area :</strong> <code>df.plot.area(stacked=True)</code> ou
+                            <code>plt.stackplot(...)</code>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 3 -->
+        <section class="panel searchable" data-group="c3">
+            <h2>3. Specialized Visualization Plots</h2>
+
+            <h3>Pie Chart (Camembert)</h3>
+            <div class="dj">🇩🇿 (Pie chart = da2ira m9ssma 7asb nssba mn l'koul (composition). Ila kanou bzaf
+                catégories (&gt;5) kaywli s3ib f l'9raya.)</div>
+            <p>Cercle divisé en secteurs proportionnels au tout. Idéal pour la <strong>composition</strong> (proportions
+                qualitatives), <u>pas</u> pour l'évolution temporelle ; inefficace avec beaucoup de catégories.</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Formules &amp; Exemples Numériques</h4>
+                    <ul>
+                        <li><code>% = (valeur / total) × 100</code> | <code>Angle = (valeur / total) × 360°</code></li>
+                        <li><strong>T-shirts</strong> (<code>[450, 800, 760]</code>, Total = <code>2010</code>) : Small
+                            = <code>22.39%</code> (<code>81°</code>), Medium = <code>39.8%</code> (<code>143°</code>),
+                            Large = <code>37.8%</code> (<code>136°</code>).</li>
+                        <li><strong>Notes examen</strong> (Total = <code>440</code>) : <code>(Angle / 360°) × 440</code>
+                            → Math 108° = <strong>132</strong>, Science 81° = <strong>99</strong>, English 72° =
+                            <strong>88</strong>, Hindi 54° = <strong>66</strong>, Social Science 45° =
+                            <strong>55</strong>.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Types &amp; Piège du Cours</h4>
+                    <ul>
+                        <li><strong>Simple :</strong> <code>plt.pie(sales, labels=labels, autopct="%1.1f%%")</code></li>
+                        <li><strong>Exploded :</strong> <code>explode=(0, 0.1, 0, ...)</code>,
+                            <code>plt.axis('equal')</code></li>
+                        <li><strong>Pie-of-pie / Bar-of-pie :</strong> isole les petits secteurs dans un second graphe.
+                        </li>
+                        <li><strong>Attention typo dans les slides :</strong> <code>labels=lables</code> (faute
+                            d'orthographe sur <code>lables</code>).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Box Plot (Box &amp; Whisker)</h3>
+            <div class="dj">🇩🇿 (Box plot = 5 qiyam : <strong>min, Q1 (25%), median (50%), Q3 (75%), max</strong>.
+                L'boîte = IQR (50% lwstaniya). Sandou9 qssir = ittifaq kbir ; sandou9 twil = ikhtilaf kbir.)</div>
+            <p>Nécessite ≥ 5 valeurs par catégorie. Boîte = Q1 → Q3 (IQR), ligne = médiane, moustaches = min/max, points
+                extérieurs = outliers.</p>
+
+            <figure>
+                <svg viewBox="0 0 640 165" width="600" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="60" y1="80" x2="180" y2="80" stroke="currentColor" stroke-width="2.5" />
+                    <line x1="60" y1="55" x2="60" y2="105" stroke="currentColor" stroke-width="2.5" />
+                    <rect x="180" y="45" width="220" height="70" rx="6" fill="rgba(29,78,216,0.18)" stroke="#1d4ed8"
+                        stroke-width="2.5" />
+                    <line x1="275" y1="45" x2="275" y2="115" stroke="#0f766e" stroke-width="3.5" />
+                    <line x1="400" y1="80" x2="520" y2="80" stroke="currentColor" stroke-width="2.5" />
+                    <line x1="520" y1="55" x2="520" y2="105" stroke="currentColor" stroke-width="2.5" />
+                    <circle cx="585" cy="80" r="6" fill="#b91c1c" />
+                    <g font-family="system-ui,sans-serif" font-size="13" fill="currentColor" text-anchor="middle"
+                        font-weight="600">
+                        <text x="60" y="132">Min</text>
+                        <text x="180" y="132">Q1 (25%)</text>
+                        <text x="275" y="34" fill="#0f766e">Médiane (50%)</text>
+                        <text x="400" y="132">Q3 (75%)</text>
+                        <text x="520" y="132">Max</text>
+                        <text x="585" y="132" fill="#b91c1c">Outlier</text>
+                        <text x="290" y="154" fill="#1d4ed8">← IQR (50% centraux) →</text>
+                    </g>
+                </svg>
+                <figcaption>Anatomie d'un Box &amp; Whisker Plot : Min, Q1, Médiane, Q3, Max, IQR et Outlier.
+                </figcaption>
+            </figure>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Exemple Numérique (15 valeurs)</h4>
+                    <p>Série : <code>10, 10, 10, 15, 35, 75, 90, 95, 100, 175, 420, 490, 515, 515, 790</code></p>
+                    <ul>
+                        <li><strong>Min :</strong> <code>10</code> | <strong>Q1 :</strong> <code>15</code> |
+                            <strong>Médiane :</strong> <code>95</code> | <strong>Q3 :</strong> <code>490</code> |
+                            <strong>Max :</strong> <code>790</code>.</li>
+                        <li><strong>Types :</strong> Single (<code>plt.boxplot(data)</code>) · Categorical
+                            (<code>df.boxplot(column='Battery capacity (mAh)', by='Touchscreen')</code>) · Multiple
+                            (<code>df.boxplot(figsize=(20,15))</code> — unités comparables !).</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Règles d'Interprétation</h4>
+                    <ul>
+                        <li><strong>Boîte courte :</strong> fort accord / faible dispersion ; <strong>Boîte longue
+                                :</strong> grande variation.</li>
+                        <li><strong>Position haute/basse :</strong> différence nette entre groupes.</li>
+                        <li><strong>Sections/moustaches inégales :</strong> asymétrie (skewness) dans un quartile.</li>
+                        <li><strong>Même médiane, boîtes différentes :</strong> toujours inspecter toute la distribution
+                            !</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Scatter Plot &amp; Bubble Plot</h3>
+            <div class="dj">🇩🇿 (Scatter = nou9at (x, y) l 2 variables numériques (corrélation). Bubble = scatter +
+                <strong>7ajm l'boulla</strong> = 3e variable numérique.)</div>
+
+            <figure>
+                <svg viewBox="0 0 660 155" width="620" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="currentColor" stroke-width="1.5" fill="none">
+                        <polyline points="30,20 30,120 190,120" />
+                        <polyline points="250,20 250,120 410,120" />
+                        <polyline points="470,20 470,120 630,120" />
+                    </g>
+                    <g fill="#15803d">
+                        <circle cx="50" cy="108" r="4" />
+                        <circle cx="70" cy="95" r="4" />
+                        <circle cx="92" cy="84" r="4" />
+                        <circle cx="115" cy="70" r="4" />
+                        <circle cx="138" cy="56" r="4" />
+                        <circle cx="160" cy="40" r="4" />
+                        <circle cx="175" cy="30" r="4" />
+                    </g>
+                    <line x1="45" y1="110" x2="180" y2="28" stroke="#15803d" stroke-dasharray="4 3"
+                        stroke-width="1.5" />
+                    <g fill="#b91c1c">
+                        <circle cx="270" cy="32" r="4" />
+                        <circle cx="292" cy="44" r="4" />
+                        <circle cx="314" cy="58" r="4" />
+                        <circle cx="336" cy="74" r="4" />
+                        <circle cx="358" cy="88" r="4" />
+                        <circle cx="380" cy="100" r="4" />
+                        <circle cx="395" cy="110" r="4" />
+                    </g>
+                    <line x1="265" y1="30" x2="400" y2="112" stroke="#b91c1c" stroke-dasharray="4 3"
+                        stroke-width="1.5" />
+                    <g fill="#64748b">
+                        <circle cx="490" cy="45" r="4" />
+                        <circle cx="510" cy="98" r="4" />
+                        <circle cx="532" cy="60" r="4" />
+                        <circle cx="555" cy="105" r="4" />
+                        <circle cx="575" cy="35" r="4" />
+                        <circle cx="598" cy="82" r="4" />
+                        <circle cx="615" cy="50" r="4" />
+                    </g>
+                    <g font-family="system-ui,sans-serif" font-size="13" fill="currentColor" text-anchor="middle"
+                        font-weight="600">
+                        <text x="110" y="144" fill="#15803d">Positive (r &gt; 0) : x↑ y↑</text>
+                        <text x="330" y="144" fill="#b91c1c">Négative (r &lt; 0) : x↑ y↓</text>
+                        <text x="550" y="144">Nulle (r ≈ 0) : aucun lien</text>
+                    </g>
+                </svg>
+                <figcaption>Les 3 types de corrélation dans un Scatter Plot.</figcaption>
+            </figure>
+
+            <ul>
+                <li><strong>Scatter Plot (<code>plt.scatter(x, y)</code>) :</strong> Positive (temps d'étude vs note),
+                    Négative (production blé vs prix), Nulle (oiseaux sur un arbre vs heure). <strong>Interpréter (4
+                        points) :</strong> ① direction/force de corrélation ② droite de meilleur ajustement (prédiction)
+                    ③ outliers (ex. 2.5h d'étude et 40%) ④ clusters.</li>
+                <li><strong>Bubble Plot (<code>s=</code>) :</strong> 3 variables numériques. Pas idéal pour grands
+                    datasets (chevauchement). <strong>Interpréter (2 étapes) :</strong> ① relation x–y ② motifs sur la
+                    taille des bulles (tendance et régularité vs bulles voisines).</li>
+                <li><strong>Exemples du cours (Bubble) :</strong> NFL (points encaissés en X, points marqués en Y,
+                    victoires en taille ; match nul = <code>0.5</code> victoire) · Indicateurs socio-économiques (taux
+                    d'alphabétisation &gt; 0.7 et journaux ≥ 100 associés à des bulles TV plus grandes ; épargne élevée
+                    associée à des dettes plus régulières).</li>
+            </ul>
+        </section>
+
+        <!-- CHAPTER 4 -->
+        <section class="panel searchable" data-group="c4">
+            <h2>4. Advanced Visualization Plots</h2>
+
+            <h3>Waffle Chart (10×10)</h3>
+            <div class="dj">🇩🇿 (Waffle = grille 10×10 = 100 mrabba3, kol mrabba3 = 1%. A7san mn pie chart ila kanou
+                &gt;5 catégories.)</div>
+            <p>Grille 10×10 (1 case = 1 %). Meilleur que le Pie Chart au-delà de <strong>5 catégories</strong>. Observe
+                un instant donné (utiliser des filtres dans le temps : ex. part de marché Android passée de ~0 % avant
+                2009 à &gt;85 % en 2017).</p>
+            <figure>
+                <svg viewBox="0 0 230 120" width="240" xmlns="http://www.w3.org/2000/svg">
+                    <g id="waffle-cells">
+                        <!-- 10x5 miniature visual legend representation -->
+                        <rect x="10" y="10" width="90" height="100" rx="6" fill="none" stroke="currentColor"
+                            stroke-opacity="0.25" />
+                        <rect x="14" y="14" width="38" height="38" rx="3" fill="#1d4ed8" />
+                        <rect x="56" y="14" width="40" height="38" rx="3" fill="#0f766e" />
+                        <rect x="14" y="56" width="54" height="50" rx="3" fill="#f59e0b" />
+                        <rect x="72" y="56" width="24" height="50" rx="3" fill="#dc2626" />
+                    </g>
+                    <g font-family="system-ui,sans-serif" font-size="12" fill="currentColor">
+                        <text x="115" y="30" font-weight="700">Grille 10×10</text>
+                        <text x="115" y="50">• 100 cases = 100%</text>
+                        <text x="115" y="70">• 1 case = 1%</text>
+                        <text x="115" y="90">• Idéal si &gt; 5 cat.</text>
+                    </g>
+                </svg>
+                <figcaption>Principe du Waffle Chart (<code>pywaffle</code>) : vue segmentée facilement dénombrable.
+                </figcaption>
+            </figure>
+            <pre><code>from pywaffle import Waffle
+plt.figure(FigureClass=Waffle, rows=10, columns=10,
+           values={'G1':12, 'G2':22, 'G3':16, 'G4':38, 'G5':12}, vertical=True)
+# Plusieurs waffles dans 1 figure : plots={211: {...}, 212: {...}}, cmap_name="Set1"</code></pre>
+
+            <h3>Word Cloud &amp; Analyse de Texte</h3>
+            <div class="dj">🇩🇿 (Word cloud = kelmat kbira 3la 7sab tkrarha. N7aydou les mots vides b <i>stopwords</i>
+                dyal NLTK. F Twitter : extraction (tweepy) → nettoyage → wordcloud → sentiment analysis.)</div>
+            <ul>
+                <li>Taille du mot proportionnelle à sa fréquence. Usages : exploration texte, topic modeling, résumé de
+                    discours (ex. Obama 2012 vs 2014), analyse de sentiment (ex. tweets sur la récession : inflation,
+                    layoffs, jobs, stock market).</li>
+                <li><strong>Prétraitement :</strong> retirer les <em>stopwords</em> (NLTK : <em>'will', 'go', 'has',
+                        'would'</em>) et exclure le mot-clé principal de recherche (ex. <code>"recession"</code>) qui
+                    dominerait mécaniquement.</li>
+                <li><strong>Workflow Twitter (4 étapes) :</strong> ① extraction via <code>tweepy</code> ② nettoyage ③
+                    <code>wordcloud</code> ④ analyse de sentiment.</li>
+            </ul>
+            <pre><code>from wordcloud import WordCloud
+wc = WordCloud(width=300, height=300).generate(clean_text)
+plt.axis("off"); plt.imshow(wc, interpolation="bilinear"); plt.show()</code></pre>
+
+            <h3>Regression Plots (Seaborn)</h3>
+            <div class="dj">🇩🇿 (<i>regplot/lmplot</i> = khat + intervalle de confiance 95%. <strong>Anscombe</strong>
+                ybayyen bli 7tta ila l'khat kifkif, l'data tqder tkoun mkhtalfa bzaf → dima rsem !)</div>
+            <ul>
+                <li><code>regplot()</code> &amp; <code>lmplot()</code> : nuage de points + droite de régression +
+                    <strong>intervalle de confiance à 95 %</strong>.</li>
+                <li><strong>Variable X discrète :</strong> <code>x_jitter=.05</code> (bruit visuel uniquement, ne change
+                    pas la droite) ou <code>x_estimator=np.mean</code>.</li>
+                <li><strong>Quartet d'Anscombe :</strong> même régression linéaire sur 4 datasets totalement différents
+                    → toujours visualiser !</li>
+                <li><strong>Variantes de modèles :</strong> Polynomiale (<code>order=2</code>), Robuste aux outliers
+                    (<code>robust=True</code>), Logistique pour y ∈ {0,1} (<code>logistic=True</code>).</li>
+                <li><code>residplot()</code> : trace les résidus ; nuage aléatoire autour de <code>y=0</code> = bon
+                    modèle, structure visible = modèle linéaire inadapté.</li>
+                <li><strong>Conditionnement :</strong> <code>hue=</code>, <code>markers=["o","x"]</code>,
+                    <code>palette="Set1"</code>, facettes <code>col=</code> / <code>row=</code> ; aussi
+                    <code>sns.jointplot(..., kind="reg")</code> et <code>sns.pairplot(..., kind="reg", hue=...)</code>.
+                </li>
+            </ul>
+            <pre><code>sns.lmplot(x="total_bill", y="tip", hue="smoker", col="time", row="sex", data=df)
+sns.residplot(x="x", y="y", data=anscombe.query("dataset == 'II'"))</code></pre>
+        </section>
+
+        <!-- CHAPTER 5 -->
+        <section class="panel searchable" data-group="c5">
+            <h2>5. Plots in Practice (pandas · seaborn · matplotlib)</h2>
+            <p>Dataset du cours : <em>Salaries.csv</em> (6 colonnes : <code>rank</code>, <code>discipline</code>,
+                <code>phd</code>, <code>service</code>, <code>sex</code>, <code>salary</code>).</p>
+            <div class="dj">🇩🇿 (Tanbih mohim fl examen : ila 9arenti variable fiha arqam kbira bzaf (salary ~ 100 000)
+                m3a variable sghira (phd/service ~ 10), l'sghira tban mssaṭṭ7a. Dima rsem variables b <strong>unités
+                    numériques mt9arba</strong>.)</div>
+
+            <h3>Direct plotting avec Pandas</h3>
+            <pre><code>ds = pd.read_csv("c:/data/salaries.csv")
+ds[['phd','service']].plot()                     # unités comparables !
+ds.groupby(['service']).sum()['salary'].plot.bar()
+ds[['phd','service']].head(5).plot.bar(title="Ph.D. Vs Service 2018", color=['g','red'])
+ds["salary"].head(5).plot.pie(autopct='%.2f')
+ds[["phd","service"]].plot.box()                 # unités proches requises
+ds["salary"].head(12).plot.hist()
+ds.plot(kind='scatter', x='phd', y='service', s=10)</code></pre>
+
+            <h3>Seaborn &amp; Matplotlib Inline</h3>
+            <ul>
+                <li><strong>Strip plot :</strong> catégoriel vs numérique ; supporte <code>jitter=True</code>,
+                    <code>hue='rank'</code>, superposition sur <code>sns.boxplot(..., whis=np.inf)</code>. Aussi
+                    <code>swarmplot</code> &amp; <code>jointplot</code>.</li>
+            </ul>
+            <pre><code># Seaborn
+sns.stripplot(x='sex', y='salary', hue='rank', data=ds, jitter=True)
+sns.boxplot(x='salary', y='sex', data=ds, whis=np.inf)
+sns.stripplot(x='salary', y='sex', data=ds, jitter=True, color='0.02')
+
+# Matplotlib
+plt.plot(x, y, label='First Line'); plt.yticks([0,5,10], ['0B','5B','10B'])
+plt.plot(phd, service, 'bo', label="Ph.D. Vs services", lw=10); plt.yscale('log'); plt.grid()
+plt.hist(service, bins=10, alpha=0.4, rwidth=0.8, color='green', label='service')
+plt.scatter(phd, salary, label='Salary/phd', color='g', marker='+', s=80)
+plt.stackplot(days, sleeping, eating, working, playing, colors=['m','c','r','k'])
+plt.pie(slices, labels=activities, startangle=100, shadow=True, explode=(0,0,0.09,0), autopct='%1.1f%%')
+plt.legend(); plt.show()</code></pre>
+        </section>
+
+        <!-- CHAPTER 6 -->
+        <section class="panel searchable" data-group="c6">
+            <h2>6. Maps &amp; Geospatial Visualization</h2>
+            <div class="dj">🇩🇿 (Folium = kharita interactive b <code>[lat, lon]</code> w <code>zoom_start</code>.
+                <i>HeatMap</i> = densité ; <i>MarkerCluster</i> = yjm3 les markers. Choropleth = tlawwin manati9 b
+                <strong>dataset + GeoJSON</strong>.)</div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Folium (Cartes interactives)</h4>
+                    <pre><code>import folium
+from folium import plugins
+
+m = folium.Map(location=[35.2, -0.641389], control_scale=True, zoom_start=14)
+folium.Marker([35.2, -0.641389], popup="SBA",
+              icon=folium.Icon(color="red", icon="info-sign")).add_to(m)
+folium.CircleMarker(location=(35.2, -0.641389), radius=100, fill_color='blue').add_to(m)
+m.add_child(plugins.MiniMap())
+folium.plugins.HeatMap(locations).add_to(m)
+m.add_child(plugins.MarkerCluster(locations=locations, popups=popups))</code></pre>
+                </div>
+                <div class="card">
+                    <h4>Choropleth Map (Plotly Express)</h4>
+                    <pre><code>import plotly.express as px
+
+fig = px.choropleth(
+    data_frame=df, geojson=geojson, color="Joly",
+    locations="district", featureidkey="properties.district",
+    projection="mercator"
+)
+fig.update_geos(fitbounds="locations", visible=False)
+fig.show()</code></pre>
+                    <p>Relie <code>data_frame</code>, <code>color</code>, <code>locations</code> et
+                        <code>featureidkey</code> au fichier GeoJSON.</p>
+                </div>
+            </div>
+
+            <h3>Comparatif des bibliothèques géospatiales</h3>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Bibliothèque</th>
+                        <th>Type de données</th>
+                        <th>Exemples d'utilisation</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Geopandas</strong></td>
+                        <td>Données vectorielles (Vector)</td>
+                        <td>Quartiers chers, croissance démographique &amp; migrations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ipyleaflet</strong></td>
+                        <td>Nuages de points, interactif</td>
+                        <td>Suivi environnemental, capteurs temps réel, qualité de l'air</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rasterio</strong></td>
+                        <td>Données Raster</td>
+                        <td>Imagerie satellite, analyse terrain, modèles d'élévation (DEM), télédétection</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- CHAPTER 7 -->
+        <section class="panel searchable" data-group="c7">
+            <h2>7. Unstructured Data (Networks &amp; Treemaps)</h2>
+
+            <h3>Networks &amp; NetworkX</h3>
+            <div class="dj">🇩🇿 (<strong>Node</strong> = 3onssor/shakhs, <strong>Edge</strong> = 3ala9a
+                (<code>DiGraph</code> orienté + <code>weight</code>). A9al ta9ato3 bin les edges = fhm ashel !)</div>
+            <ul>
+                <li><strong>Composants :</strong> <strong>Node</strong> (entité avec attributs : âge, genre, salaire) et
+                    <strong>Edge</strong> (lien avec attributs : <code>friends_since</code>, <code>weight</code>).</li>
+                <li><strong>Constructeurs :</strong> <code>nx.Graph()</code> (non orienté), <code>nx.DiGraph()</code>
+                    (orienté), depuis dict <code>nx.Graph(d)</code>, matrice d'adjacence <code>nx.Graph(M)</code>, ou
+                    pandas <code>nx.from_pandas_edgelist(...)</code>.</li>
+                <li><strong>Graphes planaires &amp; Layouts :</strong> un graphe planaire se dessine sans croisement
+                    d'arêtes (<code>nx.check_planarity(G)</code>). Les erreurs humaines augmentent avec les <strong>edge
+                        crossings</strong> et <strong>line bends</strong>. Force-directed : <em>Fruchterman-Reingold,
+                        OpenOrd, Yifan Hu, ForceAtlas &amp; ForceAtlas 2</em> ; linéaire : <em>Tutte barycentric</em>
+                    (rapide mais faible résolution des sommets).</li>
+                <li><strong>Outils interactifs :</strong> <strong>NetworkX</strong> (petits graphes) ·
+                    <strong>PyVis</strong> (HTML interactif, zoom/drag, auto-layout) · <strong>visdcc</strong> (réseaux
+                    interactifs dans Dash avec callbacks).</li>
+            </ul>
+
+            <figure>
+                <svg viewBox="0 0 540 130" width="520" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Planar K4 -->
+                    <g stroke="#15803d" stroke-width="2" fill="none">
+                        <polygon points="120,20 50,105 190,105" />
+                        <line x1="120" y1="20" x2="120" y2="75" />
+                        <line x1="50" y1="105" x2="120" y2="75" />
+                        <line x1="190" y1="105" x2="120" y2="75" />
+                    </g>
+                    <g fill="#15803d">
+                        <circle cx="120" cy="20" r="6" />
+                        <circle cx="50" cy="105" r="6" />
+                        <circle cx="190" cy="105" r="6" />
+                        <circle cx="120" cy="75" r="6" />
+                    </g>
+                    <text x="120" y="125" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700"
+                        fill="#15803d" text-anchor="middle">Planaire (0 croisement)</text>
+
+                    <!-- Crossing -->
+                    <g stroke="#b91c1c" stroke-width="2" fill="none">
+                        <rect x="340" y="25" width="120" height="75" />
+                        <line x1="340" y1="25" x2="460" y2="100" />
+                        <line x1="460" y1="25" x2="340" y2="100" />
+                    </g>
+                    <circle cx="400" cy="62.5" r="8" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+                    <g fill="#b91c1c">
+                        <circle cx="340" cy="25" r="6" />
+                        <circle cx="460" cy="25" r="6" />
+                        <circle cx="340" cy="100" r="6" />
+                        <circle cx="460" cy="100" r="6" />
+                    </g>
+                    <text x="400" y="125" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700"
+                        fill="#b91c1c" text-anchor="middle">Avec croisement (à minimiser)</text>
+                </svg>
+                <figcaption>Graphe planaire vs croisement d'arêtes : réduire les croisements améliore la lisibilité.
+                </figcaption>
+            </figure>
+
+            <pre><code>import networkx as nx
+G = nx.DiGraph()
+G.add_edge(0, 1, weight=2); G.add_edge(1, 4, weight=6)
+print(G.number_of_nodes(), G.number_of_edges(), nx.diameter(G))
+print(list(G.adj[0]), nx.to_numpy_array(G), nx.to_dict_of_lists(G))
+print(list(nx.dfs_tree(G, source=1).edges()), list(nx.bfs_tree(G, source=1).edges()))
+print(nx.shortest_path(G, source=0, target=4), nx.get_edge_attributes(G, 'weight'))
+is_planar, embedding = nx.check_planarity(G)</code></pre>
+
+            <h3>Treemap</h3>
+            <div class="dj">🇩🇿 (Treemap = mostatilat mtadakhla (hiérarchie). L'mssa7a = l'qima. Couleur continue (ex.
+                <code>lifeExp</code>) wla discrète (ex. <code>day</code>) wla bourse b <code>yfinance</code>.)</div>
+            <p>Données hiérarchiques en rectangles imbriqués proportionnels au parent. Utiliser
+                <code>path=[px.Constant("all"), ...]</code> (ne jamais passer <code>id</code>/<code>parent</code> avec
+                <code>path</code>). Données boursières possibles via <code>yfinance</code> (ex. ticker
+                <code>'GLE.PA'</code>).</p>
+            <pre><code>import plotly.express as px
+fig = px.treemap(df, path=[px.Constant("all"), 'day', 'time', 'sex'], values='total_bill')
+fig = px.treemap(df_2007, path=[px.Constant("world"), 'continent', 'country'],
+                 values='pop', color='lifeExp', color_continuous_scale='RdBu')
+fig.show()</code></pre>
+        </section>
+
+        <!-- CHAPTER 8 -->
+        <section class="panel searchable" data-group="c8">
+            <h2>8. Dashboards — Interactive &amp; Animated (Bokeh)</h2>
+            <p>Bokeh construit des graphiques et dashboards <strong>interactifs</strong> pour le web (contrairement à
+                Matplotlib/Seaborn statiques). Dataset du cours : <code>diamonds.csv</code> (7 numériques :
+                <code>carat, x, y, z, depth, table, price</code> + 3 catégorielles : <code>cut, color, clarity</code>).
+            </p>
+            <div class="dj">🇩🇿 (F Bokeh : <strong>glyph</strong> = chakl (circle, quad, vbar_stack…),
+                <strong>layout</strong> = <code>row</code>/<code>gridplot</code>/<code>column</code>,
+                <strong>thème</strong> = <code>night_sky</code> / <code>light_minimal</code>, <strong>widgets</strong> =
+                <code>Slider</code> + <code>js_link</code>, <strong>tabs</strong> = <code>Panel</code> +
+                <code>Tabs</code>.)</div>
+
+            <pre><code>from bokeh.plotting import figure, show
+from bokeh.io import curdoc, output_notebook
+from bokeh.layouts import row, column, gridplot
+from bokeh.models import Slider, ColumnDataSource
+from bokeh.models.widgets import Panel, Tabs
+
+curdoc().theme = 'night_sky'   # ou 'light_minimal'
+p = figure(width=800, height=400, title='Carat vs price',
+           tools="reset, hover, zoom_in, wheel_zoom, pan, save")
+r = p.circle(data.carat, data.price, size=10, alpha=0.3)
+
+# Histogramme dans Bokeh : numpy + quad glyph
+hist, edges = np.histogram(data.price, density=True, bins=50)
+p.quad(top=hist, bottom=0, left=edges[:-1], right=edges[1:], line_color="white")
+
+# Layouts, Widgets, Légende interactive &amp; Onglets
+# show(gridplot([[p1, p2], [p3, p4]]))  ou  show(row(p1, p2, p3, p4))
+slider = Slider(start=0.01, end=0.15, step=0.01, value=0.01)
+slider.js_link('value', r.glyph, 'radius')
+p.legend.click_policy = "hide"
+# tabs = Tabs(tabs=[Panel(child=p1, title="price"), Panel(child=p2, title="carat")])
+# Note du cours : dans le code des slides, tab3 et tab4 réutilisent tous deux child=p3
+show(column(p, slider))</code></pre>
+        </section>
+
+        <!-- CHAPTER 9 TP -->
+        <section class="panel searchable" data-group="tp">
+            <h2>9. Practical Work (Solutions des 5 TP)</h2>
+            <div class="dj">🇩🇿 (Hadou homa l'5 tamarin dyal TP li f l'PDF — 7fed l'logic dyalhom 7it y9drou yti7ou fl
+                examen.)</div>
+            <pre><code>import numpy as np, pandas as pd, matplotlib.pyplot as plt, seaborn as sns
+
+# 1) 500 relevés de température aléatoires pour 6 villes sur une saison (Matplotlib)
+temps = pd.DataFrame(np.random.uniform(10, 40, size=(500, 6)),
+                     columns=['City1','City2','City3','City4','City5','City6'])
+temps.plot(figsize=(10, 5), title="Temperature Readings for 6 Cities")
+plt.xlabel("Reading"); plt.ylabel("Temperature (°C)"); plt.show()
+
+# 2) Dataset Iris : corrélations entre chaque paire avec pairplot()
+iris = sns.load_dataset("iris")
+sns.pairplot(iris, hue="species")
+plt.show()
+
+# 3) Dataset Tips : pourcentage de pourboire par facture selon le genre
+tips = sns.load_dataset("tips")
+tips["tip_pct"] = (tips["tip"] / tips["total_bill"]) * 100
+sns.barplot(x="sex", y="tip_pct", data=tips)   # ou sns.boxplot(x="sex", y="tip_pct", data=tips)
+plt.title("Tip Percentage per Bill by Gender"); plt.show()
+
+# 4) Dataset Tips : factor plot (catplot) du total_bill par jour selon le genre
+sns.catplot(x="day", y="total_bill", hue="sex", kind="bar", data=tips)
+plt.show()
+
+# 5) Dataset Tips : distribution conjointe (jointplot) total_bill vs tip
+sns.jointplot(x="total_bill", y="tip", data=tips, kind="reg")  # ou hue="sex"
+plt.show()</code></pre>
+        </section>
+
+        <!-- CHEAT SHEET -->
+        <section class="panel searchable" data-group="cheat">
+            <h2>★ Cheat Sheet — Quel graphique choisir ?</h2>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Objectif</th>
+                        <th>Graphique / Outil à utiliser</th>
+                    </tr>
+                    <tr>
+                        <td>Comparer des catégories discrètes</td>
+                        <td>Bar chart (vertical, horizontal, groupé)</td>
+                    </tr>
+                    <tr>
+                        <td>Distribution d'1 variable numérique</td>
+                        <td>Histogram (bins), Box plot (min, Q1, médiane, Q3, max)</td>
+                    </tr>
+                    <tr>
+                        <td>Évolution temporelle + sous-groupes</td>
+                        <td>Area chart / Stacked area</td>
+                    </tr>
+                    <tr>
+                        <td>Parts d'un tout</td>
+                        <td>Pie (≤5, angle = val/tot × 360°), Waffle (&gt;5, 10×10), Treemap (hiérarchie)</td>
+                    </tr>
+                    <tr>
+                        <td>2 variables numériques / régression</td>
+                        <td>Scatter plot, Seaborn <code>regplot</code> / <code>lmplot</code> / <code>residplot</code>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3 variables numériques</td>
+                        <td>Bubble plot (x, y, taille <code>s=</code>)</td>
+                    </tr>
+                    <tr>
+                        <td>Fréquence de mots (texte)</td>
+                        <td>Word cloud (+ <code>stopwords</code> NLTK)</td>
+                    </tr>
+                    <tr>
+                        <td>Données spatiales / cartes</td>
+                        <td>Folium, Choropleth (+ GeoJSON), Geopandas, ipyleaflet, Rasterio</td>
+                    </tr>
+                    <tr>
+                        <td>Entités &amp; relations (graphes)</td>
+                        <td>NetworkX, PyVis, planarity &amp; shortest path</td>
+                    </tr>
+                    <tr>
+                        <td>Dashboards interactifs</td>
+                        <td>Bokeh, Grafana, Yellowfin</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="tip">
+                💡 <strong>Checklist d'examen pour chaque graphique :</strong> (1) Définition · (2) Types · (3) Étapes
+                d'interprétation · (4) Fonction Python clé. Bon courage pour ton examen, tu vas gérer ! 🌟
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const themeBtn = document.getElementById("themeBtn");
+        themeBtn.addEventListener("click", () => {
+            const html = document.documentElement;
+            const dark = html.getAttribute("data-theme") === "dark";
+            html.setAttribute("data-theme", dark ? "light" : "dark");
+            themeBtn.textContent = dark ? "🌙 Sombre" : "☀️ Clair";
+        });
+
+        const modeQuizBtn = document.getElementById("modeQuizBtn");
+        const quizSection = document.getElementById("quizSection");
+        modeQuizBtn.addEventListener("click", () => {
+            quizSection.classList.toggle("show");
+            modeQuizBtn.classList.toggle("active");
+            if (quizSection.classList.contains("show")) {
+                quizSection.scrollIntoView({ behavior: "smooth" });
+            }
+        });
+
+        const filterBtns = document.querySelectorAll("#filterBar button");
+        const searchables = document.querySelectorAll(".searchable");
+        const searchInput = document.getElementById("searchInput");
+        let activeFilter = "all";
+
+        function applyFilters() {
+            const q = searchInput.value.trim().toLowerCase();
+            searchables.forEach(sec => {
+                const matchGroup = activeFilter === "all" || sec.dataset.group === activeFilter;
+                const matchText = !q || sec.textContent.toLowerCase().includes(q);
+                sec.classList.toggle("hidden", !(matchGroup && matchText));
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeFilter = btn.dataset.filter;
+                applyFilters();
+            });
+        });
+
+        searchInput.addEventListener("input", applyFilters);
+
+        const scorePill = document.getElementById("scorePill");
+        const qCards = document.querySelectorAll(".q-card");
+        const solved = new Map();
+
+        qCards.forEach((card, qIndex) => {
+            const correctIdx = card.dataset.answer;
+            const feedback = card.querySelector(".feedback");
+            card.querySelectorAll(".opt-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    card.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
+                    if (btn.dataset.idx === correctIdx) {
+                        btn.classList.add("correct");
+                        feedback.textContent = "✅ Bonne réponse !";
+                        solved.set(qIndex, true);
+                    } else {
+                        btn.classList.add("wrong");
+                        feedback.textContent = "❌ Pas tout à fait — vérifie la règle du cours.";
+                        solved.set(qIndex, false);
+                    }
+                    const score = Array.from(solved.values()).filter(Boolean).length;
+                    scorePill.textContent = `Score : ${score} / ${qCards.length}`;
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
